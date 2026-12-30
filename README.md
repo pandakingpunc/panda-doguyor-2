@@ -4,6 +4,8 @@
 
 [Panda doğuyor](https://github.com/pandakingpunc/panda-doguyor) (1,82M karakter modeli), [Panda Çiziyor](https://github.com/pandakingpunc/panda-ciziyor) (görsel), [Panda Çekiyor](https://github.com/pandakingpunc/panda-cekiyor) (video) ve [Panda Çalıyor](https://github.com/pandakingpunc/panda-caliyor)'un (müzik) yeni nesil sohbet kardeşi.
 
+👉 **Dene:** https://pandakingpunc.github.io/panda-doguyor-2/ (ya da `index.html`'i indirip çift tıkla, internet gerekmez)
+
 `index.html`'i indirip çift tıkla (ya da GitHub Pages'ten aç): internet yok, sunucu yok, hazır yapay zekâ kütüphanesi yok, Three.js yok. **12,98 milyon parametreli** sıfırdan eğitilmiş Türkçe sohbet Transformer'ı, **4-bit (Q4_0) sıkıştırılmış ağırlıkları** ve **ham WebGL2 3B beyni** doğrudan senin işlemcinde çalışır.
 
 ![Panda Doğuyor 2 tarayıcı ekran görüntüsü: 3B WebGL2 beyin, canlı Top-5 token olasılıkları ve çok turlu sohbet](docs/ekran-goruntusu.png)
