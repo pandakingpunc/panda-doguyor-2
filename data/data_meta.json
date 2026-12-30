@@ -1,0 +1,11 @@
+{
+  "vocab_size": 4096,
+  "train_tokens": 260000000,
+  "train_docs": 372736,
+  "raw_seen": 398467,
+  "val_tokens": 2500000,
+  "val_docs": 3584,
+  "val_overlap_skipped": 0,
+  "avg_chars_per_token": 3.347,
+  "elapsed_sec": 366.9
+}

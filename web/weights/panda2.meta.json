@@ -1,0 +1,745 @@
+{
+  "cfg": {
+    "vocab_size": 4096,
+    "max_seq_len": 512,
+    "d_model": 384,
+    "n_layers": 8,
+    "n_heads": 6,
+    "n_kv_heads": 2,
+    "d_ff": 896,
+    "rope_theta": 10000.0,
+    "rms_eps": 1e-05,
+    "dropout": 0.0
+  },
+  "params": 12982656,
+  "bytes": 8021504,
+  "valLoss": 2.7764826259237583,
+  "trainLoss": 0.3535257574995649,
+  "epoch": 5,
+  "step": 411,
+  "tensors": [
+    {
+      "name": "tok_emb",
+      "kind": "q8_row",
+      "shape": [
+        4096,
+        384
+      ],
+      "offset": 0,
+      "bytes": 1581056
+    },
+    {
+      "name": "rms_final",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 1581056,
+      "bytes": 1536
+    },
+    {
+      "name": "l0.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 1582592,
+      "bytes": 1536
+    },
+    {
+      "name": "l0.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 1584128,
+      "bytes": 1536
+    },
+    {
+      "name": "l0.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 1585664,
+      "bytes": 82944
+    },
+    {
+      "name": "l0.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 1668608,
+      "bytes": 27648
+    },
+    {
+      "name": "l0.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 1696256,
+      "bytes": 27648
+    },
+    {
+      "name": "l0.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 1723904,
+      "bytes": 82944
+    },
+    {
+      "name": "l0.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 1806848,
+      "bytes": 193536
+    },
+    {
+      "name": "l0.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 2000384,
+      "bytes": 193536
+    },
+    {
+      "name": "l0.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 2193920,
+      "bytes": 193536
+    },
+    {
+      "name": "l1.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 2387456,
+      "bytes": 1536
+    },
+    {
+      "name": "l1.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 2388992,
+      "bytes": 1536
+    },
+    {
+      "name": "l1.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2390528,
+      "bytes": 82944
+    },
+    {
+      "name": "l1.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 2473472,
+      "bytes": 27648
+    },
+    {
+      "name": "l1.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 2501120,
+      "bytes": 27648
+    },
+    {
+      "name": "l1.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 2528768,
+      "bytes": 82944
+    },
+    {
+      "name": "l1.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 2611712,
+      "bytes": 193536
+    },
+    {
+      "name": "l1.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 2805248,
+      "bytes": 193536
+    },
+    {
+      "name": "l1.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 2998784,
+      "bytes": 193536
+    },
+    {
+      "name": "l2.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 3192320,
+      "bytes": 1536
+    },
+    {
+      "name": "l2.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 3193856,
+      "bytes": 1536
+    },
+    {
+      "name": "l2.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3195392,
+      "bytes": 82944
+    },
+    {
+      "name": "l2.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 3278336,
+      "bytes": 27648
+    },
+    {
+      "name": "l2.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 3305984,
+      "bytes": 27648
+    },
+    {
+      "name": "l2.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 3333632,
+      "bytes": 82944
+    },
+    {
+      "name": "l2.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 3416576,
+      "bytes": 193536
+    },
+    {
+      "name": "l2.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 3610112,
+      "bytes": 193536
+    },
+    {
+      "name": "l2.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 3803648,
+      "bytes": 193536
+    },
+    {
+      "name": "l3.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 3997184,
+      "bytes": 1536
+    },
+    {
+      "name": "l3.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 3998720,
+      "bytes": 1536
+    },
+    {
+      "name": "l3.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4000256,
+      "bytes": 82944
+    },
+    {
+      "name": "l3.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 4083200,
+      "bytes": 27648
+    },
+    {
+      "name": "l3.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 4110848,
+      "bytes": 27648
+    },
+    {
+      "name": "l3.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4138496,
+      "bytes": 82944
+    },
+    {
+      "name": "l3.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 4221440,
+      "bytes": 193536
+    },
+    {
+      "name": "l3.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 4414976,
+      "bytes": 193536
+    },
+    {
+      "name": "l3.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 4608512,
+      "bytes": 193536
+    },
+    {
+      "name": "l4.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 4802048,
+      "bytes": 1536
+    },
+    {
+      "name": "l4.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 4803584,
+      "bytes": 1536
+    },
+    {
+      "name": "l4.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4805120,
+      "bytes": 82944
+    },
+    {
+      "name": "l4.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 4888064,
+      "bytes": 27648
+    },
+    {
+      "name": "l4.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 4915712,
+      "bytes": 27648
+    },
+    {
+      "name": "l4.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 4943360,
+      "bytes": 82944
+    },
+    {
+      "name": "l4.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 5026304,
+      "bytes": 193536
+    },
+    {
+      "name": "l4.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 5219840,
+      "bytes": 193536
+    },
+    {
+      "name": "l4.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 5413376,
+      "bytes": 193536
+    },
+    {
+      "name": "l5.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 5606912,
+      "bytes": 1536
+    },
+    {
+      "name": "l5.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 5608448,
+      "bytes": 1536
+    },
+    {
+      "name": "l5.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5609984,
+      "bytes": 82944
+    },
+    {
+      "name": "l5.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 5692928,
+      "bytes": 27648
+    },
+    {
+      "name": "l5.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 5720576,
+      "bytes": 27648
+    },
+    {
+      "name": "l5.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 5748224,
+      "bytes": 82944
+    },
+    {
+      "name": "l5.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 5831168,
+      "bytes": 193536
+    },
+    {
+      "name": "l5.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 6024704,
+      "bytes": 193536
+    },
+    {
+      "name": "l5.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 6218240,
+      "bytes": 193536
+    },
+    {
+      "name": "l6.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 6411776,
+      "bytes": 1536
+    },
+    {
+      "name": "l6.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 6413312,
+      "bytes": 1536
+    },
+    {
+      "name": "l6.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 6414848,
+      "bytes": 82944
+    },
+    {
+      "name": "l6.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 6497792,
+      "bytes": 27648
+    },
+    {
+      "name": "l6.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 6525440,
+      "bytes": 27648
+    },
+    {
+      "name": "l6.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 6553088,
+      "bytes": 82944
+    },
+    {
+      "name": "l6.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 6636032,
+      "bytes": 193536
+    },
+    {
+      "name": "l6.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 6829568,
+      "bytes": 193536
+    },
+    {
+      "name": "l6.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 7023104,
+      "bytes": 193536
+    },
+    {
+      "name": "l7.rms_att",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 7216640,
+      "bytes": 1536
+    },
+    {
+      "name": "l7.rms_ffn",
+      "kind": "f32",
+      "shape": [
+        384
+      ],
+      "offset": 7218176,
+      "bytes": 1536
+    },
+    {
+      "name": "l7.att.wq",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7219712,
+      "bytes": 82944
+    },
+    {
+      "name": "l7.att.wk",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 7302656,
+      "bytes": 27648
+    },
+    {
+      "name": "l7.att.wv",
+      "kind": "q4_g32",
+      "shape": [
+        128,
+        384
+      ],
+      "offset": 7330304,
+      "bytes": 27648
+    },
+    {
+      "name": "l7.att.wo",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        384
+      ],
+      "offset": 7357952,
+      "bytes": 82944
+    },
+    {
+      "name": "l7.ffn.w_gate",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 7440896,
+      "bytes": 193536
+    },
+    {
+      "name": "l7.ffn.w_up",
+      "kind": "q4_g32",
+      "shape": [
+        896,
+        384
+      ],
+      "offset": 7634432,
+      "bytes": 193536
+    },
+    {
+      "name": "l7.ffn.w_down",
+      "kind": "q4_g32",
+      "shape": [
+        384,
+        896
+      ],
+      "offset": 7827968,
+      "bytes": 193536
+    }
+  ]
+}

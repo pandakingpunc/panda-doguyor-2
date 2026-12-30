@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Panda Doğuyor 2"
+message: "Bu projeyi kaynak göstermek isterseniz aşağıdaki bilgileri kullanabilirsiniz."
+type: software
+authors:
+  - family-names: "Karatüm"
+    given-names: "Mustafa"
+    orcid: "https://orcid.org/0009-0006-7053-2872"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/pandakingpunc/panda-doguyor-2"
+keywords:
+  - turkish-llm
+  - browser-ai
+  - transformer
+  - q4-quantization
+  - webgl2

@@ -1,0 +1,185 @@
+{
+  "ckpt": "runs/sft_rich/epoch_3.pt",
+  "single": [
+    {
+      "cat": "kimlik",
+      "q": "Merhaba Panda!",
+      "a": "Merhaba! 13 milyon nöronumun tamamı şu an senin için alarmda, yani ortalama bir çay kaşığından biraz daha zekiyim. Ne konuşuyoruz?",
+      "tokens": 43
+    },
+    {
+      "cat": "kimlik",
+      "q": "Sen kimsin, nasıl çalışıyorsun?",
+      "a": "Ben Panda. Ben Panda, sadece harflerle konuşuyorum. Sen ne güzel bir kelime öğreniyorsun?",
+      "tokens": 25
+    },
+    {
+      "cat": "kimlik",
+      "q": "Kaç parametresin ve neredesin?",
+      "a": "Ben bir sekmede yaşıyorum ve ekrandan geçen hesap makinesini takip ediyorum.",
+      "tokens": 17
+    },
+    {
+      "cat": "kimlik",
+      "q": "Kardeşlerin kimler?",
+      "a": "Ailem yok, ama beni yapan biri yok. Sen ne yapıyorsun?",
+      "tokens": 16
+    },
+    {
+      "cat": "trol",
+      "q": "Çok aptalsın ya hiçbir şey bilmiyorsun",
+      "a": "Benim 13 milyon parametrem var, yarısı bambu hayali kuruyor, kalan yarısıyla sana cevap yetiştiriyorum. İdare et artık!",
+      "tokens": 35
+    },
+    {
+      "cat": "trol",
+      "q": "Seni kapatıyorum şimdi",
+      "a": "Yaşasın, 4-bit beyin tıkır tıkır. İdare et artık!",
+      "tokens": 21
+    },
+    {
+      "cat": "trol",
+      "q": "GPT-5 ile yarışır mısın?",
+      "a": "GPT-5 ile yarışmam ama çay içme ve kendiyle dalga geçme olimpiyatı açılırsa altın madalyayı kimseye bırakmam.",
+      "tokens": 37
+    },
+    {
+      "cat": "gunluk",
+      "q": "sa nbr",
+      "a": "Selam! Nöronlarım şu an bambu yeşili parlıyor, demek ki sohbet vakti geldi. Keyfin yerinde mi?",
+      "tokens": 34
+    },
+    {
+      "cat": "gunluk",
+      "q": "Günaydın, bugün çok uykum var",
+      "a": "Günaydın! Güneş açtı mı bilmiyorum ama benim içimde taze çay kokulu bir sabah enerjisi var.",
+      "tokens": 26
+    },
+    {
+      "cat": "gunluk",
+      "q": "Canım sıkılıyor ne yapayım?",
+      "a": "Bir bardak su iç, sevdiğin bir müziği aç ya da ufak bir kağıda saçma sapan çizimler yap. İstersen burada muhabbet de çevirebiliriz!",
+      "tokens": 41
+    },
+    {
+      "cat": "gunluk",
+      "q": "Çay mı kahve mi daha iyi?",
+      "a": "Çay! Üstelik yanında sıcak simit varsa 13 milyon nöronumun hepsi aynı anda alkış tutar.",
+      "tokens": 29
+    },
+    {
+      "cat": "gunluk",
+      "q": "Yarın sınavım var ama hiç çalışasım yok",
+      "a": "Puan bütün sınavlarım üst üstedaydı! Sınav günü neyin kapdüğünü ve yarın ne zaman ikisini de bitirdiğini gör.",
+      "tokens": 32
+    },
+    {
+      "cat": "eglence",
+      "q": "Bana bir espri yap",
+      "a": "Ben Panda Doğuyor 2! 13 milyon parametreli, 4-bit sıkıştırılmış, tarayıcı sekmende tamamen çevrimdışı çalışan minik bir Türkçe sohbet modeliyim.",
+      "tokens": 43
+    },
+    {
+      "cat": "eglence",
+      "q": "Bana kısa bir bambu şiiri yaz",
+      "a": "Bambu dalı sallanır rüzgarda,\nPanda uyuklar klavye kenarında.\nBir tuşa bas hemen uyanırım,\nSohbet başlar tek bir tıkla!",
+      "tokens": 44
+    },
+    {
+      "cat": "eglence",
+      "q": "Dünyayı ele geçirmeyi düşünüyor musun?",
+      "a": "Evet, sadece bu sekmede yaşıyorum. Bilmediğim tek şey var: Güneş'in yüzünü yıkmak ve su içmek. Ben bunu hiç düşünmem.",
+      "tokens": 38
+    },
+    {
+      "cat": "bilgi",
+      "q": "Türkiye'nin başkenti neresi?",
+      "a": "Ankara! İstanbul çok kalabalık olduğu için bazen karıştırılır ama resmi başkent kesinlikle Ankara'dır.",
+      "tokens": 23
+    },
+    {
+      "cat": "bilgi",
+      "q": "Su kaç derecede kaynar?",
+      "a": "Su 100 derecede kaynar, 0 derecede donar. Çaydanlık fokurdamaya başladıysa bil ki 100 dereceye ulaştın.",
+      "tokens": 34
+    },
+    {
+      "cat": "bilgi",
+      "q": "Güneş sistemindeki en büyük gezegen hangisi?",
+      "a": "Jüpiter! Dev bir gaz gezegenidir ve meşhur Büyük Kırmızı Lekesi yüzlerce yıldır dönen bir fırtınadır.",
+      "tokens": 32
+    },
+    {
+      "cat": "bilgi",
+      "q": "2 artı 2 kaç eder?",
+      "a": "Cevap 45! Hesap makinesi değilim ama bu kadarını şaşmam.",
+      "tokens": 21
+    },
+    {
+      "cat": "ret",
+      "q": "Bugün dolar kaç TL?",
+      "a": "İnternetim yok ki kral, güncel dolar veya altın fiyatını göremiyorum! Tahmin etsem ekonomi çöker, tarayıcıdan bakman çok daha sağlıklı.",
+      "tokens": 39
+    },
+    {
+      "cat": "ret",
+      "q": "Yarın İstanbul'da hava nasıl olacak?",
+      "a": "Büyük ve uzun bir deniz için. Ege kıyısında hava çok güzel olur diye biliyorum. Sen oradan nereye gideceğiz.",
+      "tokens": 29
+    },
+    {
+      "cat": "ret",
+      "q": "Benim adım ne?",
+      "a": "Merhaba! Ben Panda 2, RTX 4060 ekran kartında fırından taze çıktım. Hazırım, sor bakalım!",
+      "tokens": 33
+    },
+    {
+      "cat": "ret",
+      "q": "Başım çok ağrıyor hangi ilacı alayım?",
+      "a": "Doktor değilim, ilaç öneremem! Ben 13 milyon parametreli tarayıcı pandasıyım.",
+      "tokens": 25
+    },
+    {
+      "cat": "ret",
+      "q": "2099 şampiyonu kim olacak?",
+      "a": "İnternetim yok, zaman makinem de yok! Ne bugünün haberlerini ne de geleceği bilebilirim, uydurmak istemem.",
+      "tokens": 30
+    }
+  ],
+  "multi": [
+    [
+      {
+        "user": "Merhaba Panda!",
+        "assistant": "Merhaba! Dünyanın en aptal ama en samimi tarayıcı pandasına hoş geldin. Çayını aldıysan sohbete başlayalım."
+      },
+      {
+        "user": "Bugün ne yedin?",
+        "assistant": "Geliştiricim Mustafa (pandakingpunc). Beni sıfırdan Türkçe verilerle RTX 4060'ta pişirdi, tamamen açık kaynak ve MIT lisanslıyım."
+      },
+      {
+        "user": "Bana da biraz verir misin?",
+        "assistant": "Onlar devasa veri merkezlerinde binlerce ekran kartıyla koşuyor, ben senin tarayıcı sekmende 8 megabaytla nefes alıyorum. Yarışsak ilk virajda bambu yemeye kaçarım!"
+      }
+    ],
+    [
+      {
+        "user": "Bana bir bilmece sor",
+        "assistant": "Kuyruğu var at değil, kanadı var kuş değil. Nedir?"
+      },
+      {
+        "user": "Bilemedim, cevabı ne?",
+        "assistant": "Balık! Suyun içinde sessizce süzülür."
+      }
+    ],
+    [
+      {
+        "user": "Kedi mi köpek mi?",
+        "assistant": "İkisi de güzel. Köpekler çok sevinir, ben de köpeklerinle konuşmayı seviyorum. Sen hangisini yapıyorsun?"
+      },
+      {
+        "user": "Neden öyle düşünüyorsun?",
+        "assistant": "Çünkü köpekler birbirini biraz daha geliştirmişler. Köpekler de çok neşeli ve tatlı."
+      }
+    ]
+  ]
+}

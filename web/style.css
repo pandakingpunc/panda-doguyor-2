@@ -1,0 +1,245 @@
+/* Panda Doğuyor 2 — Bambu Mürekkebi & Pirinç Kâğıdı teması (sıfır lacivert/AI-slop mavisi) */
+:root {
+  --bg: #0e100e;
+  --panel: rgba(20, 23, 20, 0.86);
+  --panel-solid: #151815;
+  --panel-border: rgba(242, 238, 228, 0.12);
+  --text: #f2eee4;
+  --muted: #a6a398;
+  --bamboo: #58c27d;
+  --bamboo-soft: rgba(88, 194, 125, 0.16);
+  --amber: #e6a952;
+  --amber-soft: rgba(230, 169, 82, 0.16);
+  --user-bg: rgba(88, 194, 125, 0.18);
+  --user-border: rgba(88, 194, 125, 0.36);
+  --bot-bg: rgba(242, 238, 228, 0.06);
+  --bot-border: rgba(242, 238, 228, 0.12);
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#brain-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  display: block; cursor: grab; z-index: 0;
+}
+#brain-canvas:active { cursor: grabbing; }
+
+/* Üst sol kimlik kartı */
+.hud-top {
+  position: fixed; top: 16px; left: 16px; z-index: 10;
+  display: flex; flex-direction: column; gap: 8px;
+  max-width: min(440px, calc(100vw - 470px));
+  pointer-events: none;
+}
+.brand-card {
+  pointer-events: auto;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px); border-radius: var(--radius);
+  padding: 12px 15px; display: flex; align-items: center; gap: 12px;
+}
+.panda-badge {
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  background: #f2eee4; color: #111311; display: grid; place-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.brand-title {
+  margin: 0; font-size: 16px; font-weight: 750; letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 8px;
+}
+.pill {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--bamboo-soft); color: var(--bamboo);
+  border: 1px solid rgba(88, 194, 125, 0.35);
+}
+.brand-sub {
+  margin: 3px 0 0; font-size: 12px; color: var(--muted); line-height: 1.35;
+}
+
+/* Alt sol: Kafasının içi (canlı token olasılıkları + 3B beyin kontrolleri) */
+.hud-bottom {
+  position: fixed; left: 16px; bottom: 16px; z-index: 10;
+  width: min(430px, calc(100vw - 470px));
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mind-card {
+  background: var(--panel); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px); border-radius: var(--radius);
+  padding: 11px 14px;
+}
+.mind-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11.5px; color: var(--muted); margin-bottom: 8px;
+}
+.mind-head strong { color: var(--text); font-weight: 650; }
+.stat-row {
+  display: flex; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+}
+.stat-row span b { color: var(--bamboo); font-weight: 600; }
+
+.prob-list { display: flex; flex-direction: column; gap: 5px; }
+.prob-item {
+  display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11.5px;
+}
+.prob-tok {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(242, 238, 228, 0.07); padding: 2px 6px; border-radius: 5px;
+  color: var(--text);
+}
+.prob-bar-bg {
+  height: 7px; border-radius: 99px; background: rgba(242, 238, 228, 0.08); overflow: hidden;
+}
+.prob-bar-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--bamboo), var(--amber));
+  transition: width 90ms linear;
+}
+.prob-pct { text-align: right; color: var(--muted); }
+
+.brain-controls {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.mini-btn {
+  background: var(--panel); border: 1px solid var(--panel-border);
+  color: var(--muted); font-family: var(--font); font-size: 11.5px;
+  padding: 5px 10px; border-radius: 9px; cursor: pointer;
+  backdrop-filter: blur(8px); transition: all 120ms ease;
+}
+.mini-btn:hover { color: var(--text); border-color: rgba(242, 238, 228, 0.28); }
+.mini-btn.active {
+  color: var(--bamboo); border-color: rgba(88, 194, 125, 0.45);
+  background: rgba(25, 38, 28, 0.82);
+}
+
+/* Sağ sohbet paneli */
+.chat-panel {
+  position: fixed; top: 16px; right: 16px; bottom: 16px; z-index: 20;
+  width: 430px; max-width: calc(100vw - 32px);
+  background: var(--panel); border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px); border-radius: 18px;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.chat-header {
+  padding: 13px 16px; border-bottom: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.chat-header-left { display: flex; align-items: center; gap: 9px; }
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--bamboo);
+  box-shadow: 0 0 8px var(--bamboo);
+}
+.status-dot.busy { background: var(--amber); box-shadow: 0 0 10px var(--amber); animation: pulse 0.8s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.chat-status { font-size: 13px; font-weight: 600; }
+.chat-actions { display: flex; gap: 6px; }
+.icon-btn {
+  background: rgba(242, 238, 228, 0.06); border: 1px solid var(--panel-border);
+  color: var(--text); font-size: 12px; padding: 5px 10px; border-radius: 8px;
+  cursor: pointer; transition: background 120ms;
+}
+.icon-btn:hover { background: rgba(242, 238, 228, 0.13); }
+
+.chat-log {
+  flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  scroll-behavior: smooth;
+}
+.chat-log::-webkit-scrollbar { width: 6px; }
+.chat-log::-webkit-scrollbar-thumb { background: rgba(242, 238, 228, 0.16); border-radius: 99px; }
+
+.msg {
+  max-width: 88%; padding: 10px 13px; border-radius: 13px;
+  font-size: 14px; line-height: 1.48; white-space: pre-wrap; word-wrap: break-word;
+}
+.msg.user {
+  align-self: flex-end; background: var(--user-bg); border: 1px solid var(--user-border);
+  border-bottom-right-radius: 4px;
+}
+.msg.assistant {
+  align-self: flex-start; background: var(--bot-bg); border: 1px solid var(--bot-border);
+  border-bottom-left-radius: 4px;
+}
+.msg-meta {
+  display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 4px;
+  font-family: var(--mono);
+}
+.msg-foot {
+  display: block; font-size: 10.5px; color: var(--muted); margin-top: 6px;
+  font-family: var(--mono);
+}
+
+/* Hızlı çipler */
+.chips {
+  padding: 0 14px 10px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.chip {
+  background: rgba(242, 238, 228, 0.05); border: 1px solid var(--panel-border);
+  color: var(--muted); font-size: 12px; padding: 5px 10px; border-radius: 999px;
+  cursor: pointer; transition: all 120ms;
+}
+.chip:hover { color: var(--text); border-color: var(--bamboo); background: var(--bamboo-soft); }
+
+/* Ayarlar şeridi */
+.tune-bar {
+  padding: 8px 14px; border-top: 1px solid var(--panel-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 11.5px; color: var(--muted); background: rgba(0, 0, 0, 0.18);
+}
+.tune-bar label { display: flex; align-items: center; gap: 7px; }
+.tune-bar input[type=range] { width: 92px; accent-color: var(--bamboo); }
+.ctx-meter { font-family: var(--mono); font-size: 11px; }
+
+/* Giriş formu */
+.chat-form {
+  padding: 11px 12px; border-top: 1px solid var(--panel-border);
+  display: flex; gap: 8px; background: rgba(14, 16, 14, 0.72);
+}
+#chat-input {
+  flex: 1; background: rgba(242, 238, 228, 0.07); border: 1px solid var(--panel-border);
+  color: var(--text); font-family: var(--font); font-size: 14px;
+  padding: 10px 13px; border-radius: 11px; outline: none;
+}
+#chat-input:focus { border-color: var(--bamboo); }
+#send-btn {
+  background: var(--bamboo); color: #0c120d; font-weight: 700; font-size: 13.5px;
+  border: none; border-radius: 11px; padding: 0 16px; cursor: pointer;
+  transition: transform 90ms, filter 120ms;
+}
+#send-btn:hover { filter: brightness(1.08); }
+#send-btn:active { transform: scale(0.97); }
+#send-btn.stop { background: var(--amber); color: #1a1206; }
+
+/* Yükleme ekranı */
+#splash {
+  position: fixed; inset: 0; z-index: 100; background: var(--bg);
+  display: grid; place-items: center; transition: opacity 280ms ease;
+}
+#splash.hidden { opacity: 0; pointer-events: none; }
+.splash-box {
+  text-align: center; padding: 28px 34px; border-radius: 18px;
+  background: var(--panel-solid); border: 1px solid var(--panel-border);
+  max-width: 360px;
+}
+.splash-box h2 { margin: 12px 0 6px; font-size: 18px; }
+.splash-box p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Mobil uyumluluk */
+@media (max-width: 900px) {
+  .hud-top { max-width: calc(100vw - 32px); }
+  .hud-bottom { display: none; }
+  .chat-panel {
+    top: auto; left: 10px; right: 10px; bottom: 10px;
+    width: auto; height: 62vh;
+  }
+}

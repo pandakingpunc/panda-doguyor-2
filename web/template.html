@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panda Doğuyor 2 — Tarayıcıda 4-bit 13M Türkçe Sohbet Modeli</title>
+  <!--PANDA2:STYLE-->
+</head>
+<body>
+  <canvas id="brain-canvas" aria-label="Panda 3B sinir ağı görünümü"></canvas>
+
+  <div id="splash">
+    <div class="splash-box">
+      <div class="panda-badge" style="margin:0 auto;width:54px;height:54px;">
+        <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <circle cx="17" cy="17" r="10" fill="#141614"/>
+          <circle cx="47" cy="17" r="10" fill="#141614"/>
+          <circle cx="32" cy="35" r="22" fill="#f7f4ec" stroke="#141614" stroke-width="3"/>
+          <ellipse cx="23" cy="33" rx="6" ry="7.5" transform="rotate(-14 23 33)" fill="#141614"/>
+          <ellipse cx="41" cy="33" rx="6" ry="7.5" transform="rotate(14 41 33)" fill="#141614"/>
+          <circle cx="24" cy="32" r="2.2" fill="#58c27d"/>
+          <circle cx="40" cy="32" r="2.2" fill="#58c27d"/>
+          <ellipse cx="32" cy="41" rx="4.2" ry="2.8" fill="#141614"/>
+          <path d="M26 46 Q32 51 38 46" fill="none" stroke="#141614" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2>Panda Doğuyor 2 uyanıyor...</h2>
+      <p id="splash-msg">4-bit sıkıştırılmış 13M nöron açılıyor (internet yok, sıfır kütüphane).</p>
+    </div>
+  </div>
+
+  <div class="hud-top">
+    <div class="brand-card">
+      <div class="panda-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30">
+          <circle cx="17" cy="17" r="10" fill="#141614"/>
+          <circle cx="47" cy="17" r="10" fill="#141614"/>
+          <circle cx="32" cy="35" r="22" fill="#f7f4ec" stroke="#141614" stroke-width="3"/>
+          <ellipse cx="23" cy="33" rx="6" ry="7.5" transform="rotate(-14 23 33)" fill="#141614"/>
+          <ellipse cx="41" cy="33" rx="6" ry="7.5" transform="rotate(14 41 33)" fill="#141614"/>
+          <circle cx="24" cy="32" r="2.2" fill="#58c27d"/>
+          <circle cx="40" cy="32" r="2.2" fill="#58c27d"/>
+          <ellipse cx="32" cy="41" rx="4.2" ry="2.8" fill="#141614"/>
+          <path d="M26 46 Q32 51 38 46" fill="none" stroke="#141614" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">Panda Doğuyor 2 <span class="pill" id="meta-pill">13M · Q4</span></h1>
+        <p class="brand-sub">Dünyanın en aptal ama en sevimli 4-bit Türkçe sohbet botu. Tamamen tarayıcında, çevrimdışı.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="mind-card">
+      <div class="mind-head">
+        <strong>Kafasının İçi (Sonraki Token Adayları)</strong>
+        <div class="stat-row">
+          <span><b id="stat-tps">0</b> tok/sn</span>
+          <span><b id="stat-layers">8</b> katman</span>
+        </div>
+      </div>
+      <div class="prob-list" id="prob-list">
+        <div class="prob-item"><span class="prob-tok">bekliyor...</span><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:12%"></div></div><span class="prob-pct">—</span></div>
+      </div>
+    </div>
+    <div class="brain-controls">
+      <button type="button" class="mini-btn active" id="btn-syn">Sinapslar</button>
+      <button type="button" class="mini-btn active" id="btn-attn">Dikkat Yayları</button>
+      <button type="button" class="mini-btn active" id="btn-rot">Yörünge</button>
+      <button type="button" class="mini-btn active" id="btn-3d">3B Beyin</button>
+    </div>
+  </div>
+
+  <aside class="chat-panel" aria-label="Panda ile sohbet">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="chat-status" id="status-text">Hazır · bambu arıyor</span>
+      </div>
+      <div class="chat-actions">
+        <button type="button" class="icon-btn" id="btn-regen" title="Son yanıtı yeniden üret">Yenile</button>
+        <button type="button" class="icon-btn" id="btn-clear" title="Sohbeti sıfırla">Temizle</button>
+      </div>
+    </header>
+
+    <div class="chat-log" id="chat-log"></div>
+
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-q="Sen kimsin?">Sen kimsin?</button>
+      <button type="button" class="chip" data-q="Çok aptalsın ya">Çok aptalsın ya</button>
+      <button type="button" class="chip" data-q="Bana bir bilmece sor">Bilmece sor</button>
+      <button type="button" class="chip" data-q="Bugün dolar kaç TL oldu?">Dolar kaç TL?</button>
+      <button type="button" class="chip" data-q="Türkiye'nin başkenti neresi?">Başkent neresi?</button>
+      <button type="button" class="chip" data-q="GPT-5 ile yarışır mısın?">GPT-5 vs Panda</button>
+    </div>
+
+    <div class="tune-bar">
+      <label>Kaos (Sıcaklık): <input type="range" id="temp-range" min="0.15" max="1.25" step="0.05" value="0.45" /> <span id="temp-val">0,45</span></label>
+      <span class="ctx-meter" id="ctx-meter">bağlam 0/512</span>
+    </div>
+
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Panda'ya bir şey yaz..." autocomplete="off" maxlength="320" />
+      <button type="submit" id="send-btn">Gönder</button>
+    </form>
+  </aside>
+
+  <!--PANDA2:DATA-->
+  <!--PANDA2:SCRIPTS-->
+</body>
+</html>
